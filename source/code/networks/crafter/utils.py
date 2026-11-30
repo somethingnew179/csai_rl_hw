@@ -1,3 +1,4 @@
+import numpy as np
 import torch
 
 from ... import rl
@@ -62,6 +63,8 @@ def choose_action(policy, map_view, feature_vector, T=0):
     int
         Index of the chosen action.
     """
-    ## YOUR CODE HERE
-    action = 0
+    observation = encode_observation(map_view[np.newaxis], feature_vector[np.newaxis])
+    with torch.no_grad():
+        logits = policy(observation)[0]
+    action = rl.utils.sample_action(logits, T)
     return action
